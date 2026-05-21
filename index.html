@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alae 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --crimson: #8B0000;
+    --crimson-light: #C41E3A;
+    --crimson-glow: #FF2244;
+    --gold: #C9A84C;
+    --gold-light: #F0C040;
+    --gold-pale: #F5E6B0;
+    --black: #050508;
+    --black-soft: #0D0D14;
+    --black-card: #10101A;
+    --white: #FAF5EE;
+    --white-muted: rgba(250,245,238,0.6);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* ─── PARTICLES ─── */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgba(139,0,0,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,0,0,0.12) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulseRing 4s ease-in-out infinite;
+  }
+  .hero-ornament:nth-child(2) {
+    width: 800px; height: 800px;
+    border-color: rgba(201,168,76,0.05);
+    animation-delay: 1s;
+  }
+  .hero-ornament:nth-child(3) {
+    width: 400px; height: 400px;
+    border-color: rgba(139,0,0,0.15);
+    animation-delay: 2s;
+  }
+  @keyframes pulseRing {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 1; }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.55rem, 1.5vw, 0.7rem);
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s 0.3s ease forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 14vw, 11rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-pale) 40%, var(--gold) 70%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeSlideUp 1.4s 0.6s ease forwards;
+    text-shadow: none;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.8rem auto;
+    width: fit-content;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s 0.9s ease forwards;
+  }
+  .hero-divider-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-divider-gem {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white-muted);
+    line-height: 1.6;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s 1.1s ease forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1.5s 2.2s ease forwards;
+    z-index: 2;
+  }
+  .scroll-hint span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .gold-accent { color: var(--gold); }
+
+  /* ─── EYES SECTION ─── */
+  #eyes {
+    background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 50%, var(--black) 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  @media (max-width: 768px) {
+    #eyes { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .eyes-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .eye-svg-wrap {
+    position: relative;
+    width: min(320px, 85vw);
+    aspect-ratio: 1;
+  }
+
+  .eye-glow-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,0,0,0.3) 0%, transparent 70%);
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+
+  .eye-card {
+    position: relative;
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .eye-card svg {
+    width: 70%;
+    filter: drop-shadow(0 0 20px rgba(139,0,0,0.6));
+  }
+
+  .eyes-text p {
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    line-height: 1.9;
+    color: var(--white-muted);
+    margin-bottom: 1.2rem;
+  }
+  .eyes-text p strong {
+    color: var(--gold-pale);
+    font-weight: 400;
+  }
+
+  /* ─── SMILE SECTION ─── */
+  #smile {
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(139,0,0,0.2) 0%, transparent 70%);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .smile-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--white);
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .smile-quote::before {
+    content: '"';
+    font-size: 8rem;
+    color: rgba(139,0,0,0.3);
+    line-height: 0;
+    position: absolute;
+    top: 3rem;
+    left: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ─── PETALS SECTION ─── */
+  #petals {
+    background: var(--black-soft);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .petals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .petal-card {
+    background: rgba(10,8,14,0.8);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.3s;
+  }
+  .petal-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+  }
+  .petal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--crimson), var(--gold));
+    opacity: 0.7;
+  }
+  .petal-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,0,0,0.15), transparent 70%);
+  }
+
+  .petal-number {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .petal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .petal-body {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(250,245,238,0.5);
+  }
+
+  /* ─── ROSE ANIMATION ─── */
+  #rose-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rose-wrap {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .rose-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, rgba(139,0,0,0.4) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: breathe 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .rose-svg {
+    width: min(200px, 50vw);
+    filter: drop-shadow(0 0 30px rgba(139,0,0,0.8));
+    animation: floatRose 4s ease-in-out infinite;
+  }
+  @keyframes floatRose {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  /* ─── FOOTER DECLARATION ─── */
+  #declaration {
+    text-align: center;
+    padding: clamp(4rem, 8vw, 8rem) 2rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(139,0,0,0.08) 50%, transparent 100%);
+    position: relative;
+  }
+
+  .declaration-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 750px;
+    margin: 0 auto 2rem;
+    color: var(--white);
+  }
+
+  .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  .heart-beat {
+    font-size: 1.4rem;
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+  }
+
+  /* ─── FOOTER BAR ─── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(201,168,76,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ─── FADE-IN ON SCROLL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 600px) {
+    .hero-ornament { display: none; }
+    .smile-quote::before { display: none; }
+  }
+
+  /* ─── FALLING ROSES ─── */
+  .falling-rose {
+    position: fixed;
+    font-size: 1.2rem;
+    pointer-events: none;
+    z-index: 0;
+    animation: fallRose linear forwards;
+    opacity: 0.7;
+  }
+  @keyframes fallRose {
+    0% { transform: translateY(-5vh) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">A love letter for the most beautiful girl</p>
+    <h1 class="hero-name">Alae Asri</h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-gem"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-subtitle">Every star in the sky knows your name, and every rose blooms in your honour.</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── EYES SECTION ─── -->
+<section>
+  <div id="eyes">
+    <div class="eyes-visual reveal">
+      <div class="eye-svg-wrap">
+        <div class="eye-glow-ring"></div>
+        <div class="eye-card">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Eye -->
+            <ellipse cx="100" cy="100" rx="80" ry="45" fill="none" stroke="#8B0000" stroke-width="1.5"/>
+            <ellipse cx="100" cy="100" rx="80" ry="45" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+            <!-- Iris -->
+            <circle cx="100" cy="100" r="32" fill="#0D0D14" stroke="#8B0000" stroke-width="1.5"/>
+            <!-- Iris details -->
+            <circle cx="100" cy="100" r="28" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="22" fill="#050508"/>
+            <!-- Star glint -->
+            <circle cx="110" cy="90" r="5" fill="#C9A84C" opacity="0.9"/>
+            <circle cx="113" cy="87" r="2" fill="white" opacity="0.6"/>
+            <!-- Eyelashes -->
+            <line x1="20" y1="100" x2="10" y2="92" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <line x1="40" y1="62" x2="34" y2="52" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <line x1="65" y1="56" x2="62" y2="44" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <line x1="100" y1="55" x2="100" y2="42" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <line x1="135" y1="56" x2="138" y2="44" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <line x1="160" y1="62" x2="166" y2="52" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <line x1="180" y1="100" x2="190" y2="92" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <!-- Glow inner -->
+            <circle cx="100" cy="100" r="10" fill="rgba(139,0,0,0.3)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyes-text reveal" style="transition-delay:0.2s">
+      <div class="section-label">01 — Her Eyes</div>
+      <h2 class="section-title">Lost in the <span class="gold-accent">depth</span> of her gaze</h2>
+      <p>There are galaxies in those eyes dark, infinite, and dangerously beautiful. When you look into them, the whole world goes quiet.</p>
+      <p>They hold <strong>secrets and stories</strong>, warmth and fire, a universe that only you are lucky enough to witness up close.</p>
+      <p>I could write a thousand poems and still never fully describe what it feels like when <strong>she looks at me</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SMILE SECTION ─── -->
+<section>
+  <div id="smile">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center">02 — Her Smile</div>
+      <h2 class="section-title">A smile that <span class="gold-accent">rewrites</span> the world</h2>
+    </div>
+    <div class="smile-quote reveal" style="transition-delay:0.2s">
+      Dahka dyalek makadewish ghil lbit<br>katnessi ga3 beli kayna dolma.
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROSE ─── -->
+<section id="rose-section">
+  <div class="rose-wrap">
+    <div class="rose-glow"></div>
+    <svg class="rose-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stem -->
+      <path d="M100 180 Q95 210 98 235" stroke="#2d5a27" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Leaves -->
+      <path d="M99 210 Q80 200 75 185 Q90 190 99 210" fill="#2d5a27" opacity="0.8"/>
+      <path d="M99 200 Q118 188 122 173 Q108 180 99 200" fill="#2d5a27" opacity="0.6"/>
+      <!-- Rose petals outer -->
+      <ellipse cx="100" cy="130" rx="42" ry="25" fill="#6B0000" opacity="0.8"/>
+      <ellipse cx="100" cy="115" rx="35" ry="28" fill="#8B0000"/>
+      <!-- Petals around -->
+      <ellipse cx="68" cy="120" rx="22" ry="30" fill="#8B0000" transform="rotate(-30 68 120)"/>
+      <ellipse cx="132" cy="120" rx="22" ry="30" fill="#8B0000" transform="rotate(30 132 120)"/>
+      <ellipse cx="75" cy="98" rx="22" ry="28" fill="#A00000" transform="rotate(-55 75 98)"/>
+      <ellipse cx="125" cy="98" rx="22" ry="28" fill="#A00000" transform="rotate(55 125 98)"/>
+      <ellipse cx="100" cy="90" rx="25" ry="30" fill="#C41E3A"/>
+      <!-- Inner petals -->
+      <ellipse cx="100" cy="100" rx="18" ry="22" fill="#C41E3A"/>
+      <ellipse cx="88" cy="105" rx="14" ry="18" fill="#D42040" transform="rotate(-20 88 105)"/>
+      <ellipse cx="112" cy="105" rx="14" ry="18" fill="#D42040" transform="rotate(20 112 105)"/>
+      <!-- Center -->
+      <ellipse cx="100" cy="95" rx="12" ry="15" fill="#8B0000"/>
+      <ellipse cx="100" cy="92" rx="7" ry="9" fill="#C9A84C" opacity="0.4"/>
+      <!-- Gold shimmer -->
+      <circle cx="97" cy="89" r="3" fill="#F0C040" opacity="0.35"/>
+    </svg>
+  </div>
+  <p class="reveal" style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,2.5vw,1.6rem); font-style:italic; color:var(--white-muted); max-width:500px; margin:0 auto">
+    Bhal shi warda breathtaking, rare, and worth every thorn.
+  </p>
+</section>
+
+<!-- ─── PETALS / REASONS ─── -->
+<section id="petals">
+  <div style="text-align:center; margin-bottom:3rem">
+    <div class="section-label reveal" style="justify-content:center">03 — Reasons</div>
+    <h2 class="section-title reveal" style="transition-delay:0.15s">Why I love <span class="gold-accent">you</span></h2>
+  </div>
+  <div class="petals-grid">
+    <div class="petal-card reveal">
+      <div class="petal-number">01</div>
+      <div class="petal-title">Your Eyes</div>
+      <div class="petal-body">3aynaki khamron adhaba li 3a9li</div>
+    </div>
+    <div class="petal-card reveal" style="transition-delay:0.1s">
+      <div class="petal-number">02</div>
+      <div class="petal-title">Your Smile</div>
+      <div class="petal-body">Dahka dyalek fiha shi 7aaaaaja lwaldik, dima kanssaaa shno kankon baghi ngol</div>
+    </div>
+    <div class="petal-card reveal" style="transition-delay:0.2s">
+      <div class="petal-number">03</div>
+      <div class="petal-title">Your Strength</div>
+      <div class="petal-body">Quiet, steady, and unshakeable. You carry so much grace under pressure, it takes my breath away every time.</div>
+    </div>
+
+    <div class="petal-card reveal" style="transition-delay:0.4s">
+      <div class="petal-number">04</div>
+      <div class="petal-title">Every Little Thing</div>
+      <div class="petal-body">The way you laugh. The way you think. The way you are — completely, unapologetically yourself. All of it. I love all of it.</div>
+    </div>
+    <div class="petal-card reveal" style="transition-delay:0.5s">
+      <div class="petal-number">05</div>
+      <div class="petal-title">Simply You</div>
+      <div class="petal-body">You don't need a reason. Loving you feels as natural and necessary as breathing. You are my favourite person in every version of the world.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DECLARATION ─── -->
+<section id="declaration">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center">04 — Always</div>
+  </div>
+  <p class="declaration-text reveal" style="transition-delay:0.2s">
+    In every universe, in every language, across every lifetime —
+    <span class="gold-accent">I would choose you.</span>
+  </p>
+  <div class="hero-divider reveal" style="transition-delay:0.35s; margin:1.5rem auto;">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-gem"></div>
+    <div class="hero-divider-line"></div>
+  </div>
+  <p class="signature reveal" style="transition-delay:0.5s">
+    Forever yours <span class="heart-beat">❤</span>
+  </p>
+</section>
+
+<footer>
+  Made with infinite love for Alae Asri, the love of my life.
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Particles
+  const pContainer = document.getElementById('particles');
+  const colors = ['#8B0000','#C41E3A','#C9A84C','#F0C040','#6B0000'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${8 + Math.random()*14}s;
+      animation-delay:${Math.random()*10}s;
+      opacity:0;
+    `;
+    pContainer.appendChild(p);
+  }
+
+  // Falling roses
+  function dropRose() {
+    const el = document.createElement('span');
+    el.className = 'falling-rose';
+    el.textContent = ['🌹','🥀','❤️','✨'][Math.floor(Math.random()*4)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = '-5vh';
+    el.style.animationDuration = (5 + Math.random()*8) + 's';
+    el.style.fontSize = (0.8 + Math.random()*1.2) + 'rem';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 14000);
+  }
+  setInterval(dropRose, 1800);
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Hide cursor on mobile
+  if ('ontouchstart' in window) {
+    cursor.style.display = 'none'; ring.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+</script>
+</body>
+</html>
